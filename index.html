@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel de Controle - Cursos (Bootstrap)</title>
+    <!-- Bootstrap CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body { padding-top: 70px; }
+      .card-course { min-height: 220px; }
+      .offcanvas-body .nav-link { cursor: pointer; }
+      .cursor-pointer{cursor:pointer}
+      /* espaço para scrollspy seções */
+      section{padding-top:90px;padding-bottom:60px}
+    </style>
+  </head>
+  <body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="80" tabindex="0">
+
+    <!-- Navbar fixa no topo -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Painel Cursos</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#home">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cursos">Cursos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+          </ul>
+          <div class="d-flex align-items-center">
+            <div class="me-2">Filtro:</div>
+            <div class="dropdown me-3">
+              <button class="btn btn-light dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">Todas</button>
+              <ul class="dropdown-menu" aria-labelledby="filterDropdown" id="categoryList">
+                <li><a class="dropdown-item category-filter" data-cat="all">Todas</a></li>
+                <li><a class="dropdown-item category-filter" data-cat="dev">Desenvolvimento</a></li>
+                <li><a class="dropdown-item category-filter" data-cat="design">Design</a></li>
+                <li><a class="dropdown-item category-filter" data-cat="data">Data</a></li>
+              </ul>
+            </div>
+            <button id="btnAddCourse" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalAddCourse">Adicionar Curso</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Offcanvas lateral (menu hamburguer em telas pequenas) -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasLabel">Menu</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+      </div>
+      <div class="offcanvas-body">
+        <nav class="nav flex-column">
+          <a class="nav-link" href="#home">Início</a>
+          <a class="nav-link" href="#cursos">Cursos</a>
+          <a class="nav-link" href="#sobre">Sobre</a>
+          <a class="nav-link" id="openCarousel">Destaques</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="container">
+
+      <!-- Home / Carousel de destaque -->
+      <section id="home">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <div id="featuredCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="2"></button>
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=1200&auto=format&fit=crop&q=60" class="d-block w-100" alt="Destaque 1">
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>Curso: Front-end Moderno</h5>
+                    <p>Aprenda HTML, CSS e JavaScript moderno.</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format&fit=crop&q=60" class="d-block w-100" alt="Destaque 2">
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>Curso: UX/UI Design</h5>
+                    <p>Crie interfaces que encantam usuários.</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img src="https://images.unsplash.com/photo-1531379410501-9f0f3d5c8b3a?w=1200&auto=format&fit=crop&q=60" class="d-block w-100" alt="Destaque 3">
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>Curso: Ciência de Dados</h5>
+                    <p>Estatística, Python e Machine Learning.</p>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Painel Rápido</h5>
+                <p class="card-text">Total de cursos cadastrados:</p>
+                <h2 id="totalCourses">0</h2>
+                <div class="progress mb-2">
+                  <div id="coursesProgress" class="progress-bar" role="progressbar" style="width: 0%">0%</div>
+                </div>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-outline-primary" id="btnRefresh">Simular carregamento</button>
+                  <button class="btn btn-outline-danger" id="btnClear">Limpar cursos (LocalStorage)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Cursos (cards, collapse, spinners, alerts, pagination) -->
+      <section id="cursos">
+        <h2>Cursos</h2>
+
+        <!-- Alert area -->
+        <div id="alertArea"></div>
+
+        <!-- Spinner (simulação de carregamento) -->
+        <div id="loadingArea" class="text-center my-4">
+          <div class="spinner-border" role="status"><span class="visually-hidden">Carregando...</span></div>
+          <div>Carregando cursos...</div>
+        </div>
+
+        <div id="coursesList" class="row g-3"></div>
+
+        <!-- Pagination -->
+        <nav>
+          <ul class="pagination justify-content-center mt-4" id="pagination"></ul>
+        </nav>
+      </section>
+
+      <section id="sobre">
+        <h2>Sobre</h2>
+        <p>Exemplo de Painel feito com Bootstrap — recursos: Modal, Offcanvas, Toasts, Popovers, Scrollspy, Collapse, Carousel, Progress e muito mais.</p>
+      </section>
+
+    </main>
+
+    <!-- Modal adicionar curso -->
+    <div class="modal fade" id="modalAddCourse" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <form id="formAddCourse" class="modal-content needs-validation" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalLabel">Adicionar Curso</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="courseTitle" placeholder="Título do curso" required>
+                  <label for="courseTitle">Título do curso</label>
+                  <div class="invalid-feedback">Informe o título.</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-floating">
+                  <select class="form-select" id="courseCategory" required>
+                    <option value="dev">Desenvolvimento</option>
+                    <option value="design">Design</option>
+                    <option value="data">Data</option>
+                  </select>
+                  <label for="courseCategory">Categoria</label>
+                  <div class="invalid-feedback">Selecione uma categoria.</div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="input-group">
+                  <span class="input-group-text">URL</span>
+                  <input type="url" class="form-control" id="courseImage" placeholder="https://... (opcional)">
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Descrição</label>
+                <textarea class="form-control" id="courseDescription" rows="3"></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="courseFeatured">
+                  <label class="form-check-label" for="courseFeatured">Destaque</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="courseFree">
+                  <label class="form-check-label" for="courseFree">Gratuito</label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="courseHours" class="form-label">Carga horária (h)</label>
+                <input type="range" class="form-range" min="1" max="200" id="courseHours">
+                <small id="hoursVal" class="form-text text-muted">50h</small>
+              </div>
+
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+            <button type="submit" class="btn btn-primary">Salvar Curso</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+      <div id="toastContainer"></div>
+    </div>
+
+    <!-- Bootstrap JS + Popper (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // --- Dados iniciais (exemplo) ---
+      const initialCourses = [
+        {id:1,title:'Front-end Moderno',category:'dev',description:'HTML, CSS, JS moderno e frameworks.',image:'',hours:60,featured:true,free:false},
+        {id:2,title:'UX/UI Design',category:'design',description:'Princípios de design e prototipação.',image:'',hours:40,featured:false,free:true},
+        {id:3,title:'Ciência de Dados',category:'data',description:'Estatística, Python e ML.',image:'',hours:120,featured:true,free:false},
+        {id:4,title:'React Avançado',category:'dev',description:'Hooks, Context API e performance.',image:'',hours:80,featured:false,free:false},
+        {id:5,title:'Design de Interação',category:'design',description:'Microinterações e protótipos.',image:'',hours:30,featured:false,free:true},
+        {id:6,title:'SQL e Banco de Dados',category:'data',description:'Modelagem e consultas avançadas.',image:'',hours:50,featured:false,free:false}
+      ];
+
+      // --- Utilitários ---
+      const $ = selector => document.querySelector(selector);
+      const $$ = selector => Array.from(document.querySelectorAll(selector));
+
+      // Persistência local
+      function loadCourses(){
+        const raw = localStorage.getItem('courses_v1');
+        if(raw) return JSON.parse(raw);
+        localStorage.setItem('courses_v1', JSON.stringify(initialCourses));
+        return initialCourses;
+      }
+      function saveCourses(arr){ localStorage.setItem('courses_v1', JSON.stringify(arr)); }
+
+      // Estado
+      let courses = loadCourses();
+      let currentPage = 1;
+      const pageSize = 6;
+      let activeCategory = 'all';
+
+      // Toast helper
+      function showToast(title, message, type='primary'){
+        const id = 't'+Date.now();
+        const toastHTML = `
+          <div class="toast align-items-center text-bg-${type} border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true" id="${id}">
+            <div class="d-flex">
+              <div class="toast-body"><strong>${title}</strong> — ${message}</div>
+              <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+          </div>`;
+        $('#toastContainer').insertAdjacentHTML('beforeend', toastHTML);
+        const toastEl = document.getElementById(id);
+        const bsToast = new bootstrap.Toast(toastEl, {delay:3000});
+        bsToast.show();
+        toastEl.addEventListener('hidden.bs.toast', ()=> toastEl.remove());
+      }
+
+      // Alert helper
+      function showAlert(message, type='success', timeout=3000){
+        const id = 'a'+Date.now();
+        const html = `<div id="${id}" class="alert alert-${type} alert-dismissible fade show" role="alert">${message}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`;
+        $('#alertArea').innerHTML = html;
+        if(timeout) setTimeout(()=>{ const el=document.getElementById(id); if(el) bootstrap.Alert.getOrCreateInstance(el).close(); }, timeout);
+      }
+
+      // Render progress
+      function updateProgress(){
+        const total = courses.length;
+        $('#totalCourses').textContent = total;
+        // exemplo: percent = min(total/10*100,100)
+        const percent = Math.min(Math.round((total / 10) * 100),100);
+        const bar = $('#coursesProgress');
+        bar.style.width = percent + '%';
+        bar.textContent = percent + '%';
+      }
+
+      // Render cards (com paginação e filtro)
+      function renderCourses(){
+        $('#coursesList').innerHTML = '';
+        let filtered = courses.filter(c=> activeCategory==='all' ? true : c.category===activeCategory);
+        const totalItems = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+        if(currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage-1)*pageSize;
+        const pageItems = filtered.slice(start, start+pageSize);
+
+        if(pageItems.length === 0){
+          $('#coursesList').innerHTML = '<div class="col-12 text-center">Nenhum curso encontrado.</div>';
+        }
+
+        pageItems.forEach(c=>{
+          const img = c.image || 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop&q=60';
+          const card = document.createElement('div'); card.className = 'col-md-6 col-lg-4';
+          card.innerHTML = `
+            <div class="card card-course shadow-sm">
+              <img src="${img}" class="card-img-top" alt="${c.title}" style="height:120px;object-fit:cover">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">${c.title}</h5>
+                <p class="card-text text-truncate">${c.description}</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <div>
+                    <button class="btn btn-sm btn-primary btn-details" data-bs-toggle="collapse" data-bs-target="#desc${c.id}">Detalhes</button>
+                    <button class="btn btn-sm btn-outline-danger btn-delete" data-id="${c.id}"><span aria-hidden="true">🗑️</span></button>
+                    <button class="btn btn-sm btn-light" data-bs-toggle="popover" data-bs-title="Dica" data-bs-content="Clique em Detalhes para ver mais.">?</button>
+                  </div>
+                  <small class="text-muted">${c.hours}h</small>
+                </div>
+                <div class="collapse mt-2" id="desc${c.id}">
+                  <div class="card card-body">${c.description}<br><strong>Categoria:</strong> ${c.category} — <strong>Gratuito:</strong> ${c.free ? 'Sim' : 'Não'}</div>
+                </div>
+              </div>
+            </div>`;
+          $('#coursesList').appendChild(card);
+        });
+
+        renderPagination(totalPages);
+        // ativar popovers para novos elementos
+        $$('.btn-light[data-bs-toggle="popover"]').forEach(el=> new bootstrap.Popover(el));
+      }
+
+      function renderPagination(totalPages){
+        const ul = $('#pagination'); ul.innerHTML = '';
+        for(let p=1;p<=totalPages;p++){
+          const li = document.createElement('li'); li.className = 'page-item '+(p===currentPage? 'active':'');
+          li.innerHTML = `<a class="page-link" href="#">${p}</a>`;
+          li.addEventListener('click', (e)=>{ e.preventDefault(); currentPage=p; renderCourses(); });
+          ul.appendChild(li);
+        }
+      }
+
+      // Simula carregamento com spinner
+      function simulateLoad(delay=1200){
+        $('#loadingArea').style.display = 'block';
+        $('#coursesList').style.display = 'none';
+        setTimeout(()=>{
+          $('#loadingArea').style.display = 'none';
+          $('#coursesList').style.display = 'flex';
+          updateProgress();
+          renderCourses();
+        }, delay);
+      }
+
+      // Form handling (validação bootstrap + salvar)
+      (function(){
+        const form = $('#formAddCourse');
+        $('#courseHours').addEventListener('input', (e)=> $('#hoursVal').textContent = e.target.value + 'h');
+
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          if(!form.checkValidity()){
+            form.classList.add('was-validated');
+            return;
+          }
+
+          const newCourse = {
+            id: Date.now(),
+            title: $('#courseTitle').value.trim(),
+            category: $('#courseCategory').value,
+            description: $('#courseDescription').value.trim(),
+            image: $('#courseImage').value.trim(),
+            hours: Number($('#courseHours').value),
+            featured: $('#courseFeatured').checked,
+            free: $('#courseFree').checked
+          };
+          courses.unshift(newCourse);
+          saveCourses(courses);
+          form.reset(); form.classList.remove('was-validated');
+          const modalEl = document.getElementById('modalAddCourse');
+          bootstrap.Modal.getInstance(modalEl).hide();
+          showToast('Salvo', 'Curso salvo com sucesso', 'success');
+          showAlert('Curso adicionado com sucesso.', 'success', 2500);
+          updateProgress();
+          renderCourses();
+        }, false);
+      })();
+
+      // Excluir curso (delegation)
+      document.addEventListener('click', (e)=>{
+        if(e.target.closest('.btn-delete')){
+          const id = Number(e.target.closest('.btn-delete').dataset.id);
+          courses = courses.filter(c=> c.id !== id);
+          saveCourses(courses);
+          showToast('Removido','Curso removido','warning');
+          updateProgress();
+          renderCourses();
+        }
+      });
+
+      // Filtro por categoria
+      document.addEventListener('click', (e)=>{
+        if(e.target.classList.contains('category-filter')){
+          activeCategory = e.target.dataset.cat;
+          $('#filterDropdown').textContent = e.target.textContent;
+          currentPage = 1;
+          renderCourses();
+        }
+      });
+
+      // Botões utilitários
+      $('#btnRefresh').addEventListener('click', ()=> simulateLoad(1200));
+      $('#btnClear').addEventListener('click', ()=>{ localStorage.removeItem('courses_v1'); courses=[]; renderCourses(); updateProgress(); showToast('Limpo','LocalStorage removido', 'info'); });
+
+      // Offcanvas -> abrir o carousel
+      $('#openCarousel').addEventListener('click', ()=>{ var c = new bootstrap.Offcanvas('#offcanvasMenu'); c.hide(); document.querySelector('#featuredCarousel').scrollIntoView({behavior:'smooth'}); });
+
+      // Scrollspy (já habilitado via data attributes) -> must refresh
+      document.addEventListener('DOMContentLoaded', ()=>{
+        var scrollspy = bootstrap.ScrollSpy.getInstance(document.body) || new bootstrap.ScrollSpy(document.body, { target: '#mainNavbar' });
+      });
+
+      // Inicialização: simula carregamento e ativa popovers
+      window.addEventListener('load', ()=>{
+        // inicializar popovers estáticos (se houver)
+        $$('.btn-light[data-bs-toggle="popover"]').forEach(el=> new bootstrap.Popover(el));
+        simulateLoad(1000);
+      });
+
+      // Permitir navegação por teclado (acessibilidade) - exemplo simples
+      window.addEventListener('keydown', (e)=>{ if(e.key==='/' && document.activeElement.tagName!=='INPUT') { e.preventDefault(); $('#courseTitle').focus(); } });
+
+    </script>
+  </body>
+</html>
